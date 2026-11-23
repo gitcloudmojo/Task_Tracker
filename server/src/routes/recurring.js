@@ -47,6 +47,9 @@ const SELECT = `
 
 /** May this person change or stop this schedule? */
 function canManage(user, r) {
+  // The CEO may set schedules up (for anyone) but only changes or stops the
+  // ones he made himself — not a Manager's or a team member's.
+  if (user.role === 'ceo') return r.created_by === user.id;
   if (can(user, 'tasks.create')) return true;
   return can(user, 'tasks.create_own') && r.owner_id === user.id && r.created_by === user.id;
 }

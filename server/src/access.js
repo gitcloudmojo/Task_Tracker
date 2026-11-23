@@ -18,7 +18,7 @@ export const ROLE_LABEL = {
 
 export const ROLE_NOTE = {
   superadmin: 'The one account above everything else — signs off work like the Manager, manages and permanently deletes people and tasks, and is the only role that can create another Super Admin.',
-  ceo: 'Sees every task across the company — by label as well as by person — and can leave a comment on any of them. Approval itself now finishes with the Manager.',
+  ceo: 'Sees every task across the company — by label as well as by person — can leave a comment on any of them, and can assign new tasks to the team or to himself. Approval itself finishes with the Manager.',
   admin: 'Assigns work, checks it came back done — which is also the final sign-off — labels tasks by project, and manages people.',
   user: 'Sees their own tasks and marks them done for the manager to check.',
 };
@@ -76,6 +76,16 @@ const GRANTS = {
     'tasks.verify',
     'tasks.reopen',
     'tasks.export',
+    // The CEO can hand out work like anybody else — to the team, or to
+    // himself — but that is the whole of it: `tasks.create` is only the right
+    // to *create* (and, as with a Manager, import) a task. It does not bring
+    // editing, reassigning or cancelling other people's tasks, and it does not
+    // make him a checker — a Manager still checks and signs off, including a
+    // task the CEO set for himself. `tasks.create_own` is what lets him fix a
+    // typo or move the date on a task he made for himself, the same as a team
+    // member can.
+    'tasks.create',
+    'tasks.create_own',
     'team.view',
     'reports.view',
   ],
@@ -177,7 +187,7 @@ export function scopeLabel(user) {
   // with the Manager), but the CEO's view of the company is still its own
   // thing — everything, grouped and commentable — not the Manager's
   // assign-and-check job.
-  if (user.role === 'ceo') return 'Every task across the company — yours to review by label and comment on';
+  if (user.role === 'ceo') return 'Every task across the company — yours to review by label, comment on and assign';
   if (can(user, 'tasks.view_all')) return 'Every task — yours to assign and check';
   return 'The tasks assigned to you';
 }
