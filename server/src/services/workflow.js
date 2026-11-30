@@ -116,7 +116,7 @@ export async function actionsFor(task, user, can) {
     canReassign: live && can(user, 'tasks.assign'),
     canCancel: live && can(user, 'tasks.cancel'),
     canReopen: task.status === 'approved' && can(user, 'tasks.reopen'),
-    canAttach: live && (isOwner || can(user, 'tasks.edit')),
+    canAttach: live && (isOwner || isCreator || can(user, 'tasks.edit')),
     canDeleteOthersAttachments: can(user, 'tasks.edit'),
   };
 }
