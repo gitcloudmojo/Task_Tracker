@@ -129,7 +129,9 @@ export default function Tasks() {
         <ErrorBanner error={error} />
 
         <div className="row wrap">
-          <Segmented value={view} onChange={setView} options={VIEWS} />
+          <div className="seg-scroll">
+            <Segmented value={view} onChange={setView} options={VIEWS} />
+          </div>
           {can('tasks.view_all') && (
             <select value={owner} onChange={(e) => setOwner(e.target.value)} style={{ maxWidth: 200 }}>
               <option value="">Anybody</option>
@@ -209,11 +211,13 @@ export default function Tasks() {
             defaultCollapsed
             id="tasks-breakdown"
             action={
-              <Segmented
-                value={group}
-                onChange={setGroup}
-                options={GROUPS.map((g) => ({ value: g.key, label: g.label }))}
-              />
+              <div className="seg-scroll">
+                <Segmented
+                  value={group}
+                  onChange={setGroup}
+                  options={GROUPS.map((g) => ({ value: g.key, label: g.label }))}
+                />
+              </div>
             }
           >
             <div className="table-scroll">

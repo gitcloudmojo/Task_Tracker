@@ -231,7 +231,7 @@ export default function HomeRail({ dash, isCeo, prefs }) {
   };
 
   return (
-    <aside className="rail" aria-label="Side panels">
+    <aside className="home-rail" aria-label="Side panels">
       <div className="rail-head">
         <span className="t">Panels</span>
         <span className="sp">
