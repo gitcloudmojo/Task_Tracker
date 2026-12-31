@@ -30,8 +30,15 @@ import { Card, Empty, ErrorBanner } from '../components/ui.jsx';
 import MySteps from '../components/MySteps.jsx';
 import KpiStrip, { kpiItems } from '../components/KpiStrip.jsx';
 import HomeRail, { useRailPrefs } from '../components/HomeRail.jsx';
+import CeoHome from './CeoHome.jsx';
 
+/** The CEO gets their own, simpler page; everyone else gets the tabs below. */
 export default function Home() {
+  const { user } = useAuth();
+  return user.role === 'ceo' ? <CeoHome /> : <TabbedHome />;
+}
+
+function TabbedHome() {
   const { user, can } = useAuth();
   const [queue, setQueue] = useState(null);
   const [dash, setDash] = useState(null);
